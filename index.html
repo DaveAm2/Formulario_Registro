@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro para Evento</title>
+    <link rel="stylesheet" href="resources\css\styles.css" />
+    <link >
+  </head>
+  <body>
+    <div class="container">
+      <h1>Registro para Congreso UDL</h1>
+      <p class="subtitle">
+        Complete el formulario para confirmar su asistencia
+      </p>
+
+      <div class="success-message" id="successMessage">
+        ¡Registro exitoso! Pronto recibirá un correo de confirmación.
+      </div>
+
+      <div id="registrationForm">
+        <div class="form-group">
+          <label for="nombre"
+            >Nombre completo <span class="required">*</span></label
+          >
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ingrese su nombre completo"
+          />
+          <span class="error-message" id="nombreError"
+            >El nombre es obligatorio</span
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email"
+            >Correo electrónico <span class="required">*</span></label
+          >
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="ejemplo@correo.com"
+          />
+          <span class="error-message" id="emailError"
+            >Ingrese un correo válido</span
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono <span class="required">*</span></label>
+          <input
+            type="tel"
+            id="telefono"
+            name="telefono"
+            placeholder="1234567890"
+            maxlength="10"
+          />
+          <span class="error-message" id="telefonoError"
+            >El teléfono debe tener 10 dígitos</span
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="fechaNacimiento">Fecha de nacimiento</label>
+          <input
+            type="date"
+            id="fechaNacimiento"
+            name="fechaNacimiento"
+            max="2025-11-21"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="pais">País de residencia</label>
+          <select id="pais" name="pais">
+            <option value="">Seleccione un país</option>
+            <option value="AR">Argentina</option>
+            <option value="BO">Bolivia</option>
+            <option value="BR">Brasil</option>
+            <option value="CL">Chile</option>
+            <option value="CO">Colombia</option>
+            <option value="CR">Costa Rica</option>
+            <option value="CU">Cuba</option>
+            <option value="EC">Ecuador</option>
+            <option value="SV">El Salvador</option>
+            <option value="ES">España</option>
+            <option value="US">Estados Unidos</option>
+            <option value="GT">Guatemala</option>
+            <option value="HN">Honduras</option>
+            <option value="MX">México</option>
+            <option value="NI">Nicaragua</option>
+            <option value="PA">Panamá</option>
+            <option value="PY">Paraguay</option>
+            <option value="PE">Perú</option>
+            <option value="PR">Puerto Rico</option>
+            <option value="DO">República Dominicana</option>
+            <option value="UY">Uruguay</option>
+            <option value="VE">Venezuela</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de entrada <span class="required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="tipoEntrada" value="general" />
+              <span
+                ><strong>General</strong> - Acceso a conferencias
+                principales</span
+              >
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="tipoEntrada" value="vip" />
+              <span
+                ><strong>VIP</strong> - Acceso completo + áreas exclusivas</span
+              >
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="tipoEntrada" value="estudiante" />
+              <span
+                ><strong>Estudiante</strong> - Tarifa especial con
+                credencial</span
+              >
+            </label>
+          </div>
+          <span class="error-message" id="entradaError"
+            >Seleccione un tipo de entrada</span
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Talleres de interés (puede seleccionar varios)</label>
+          <div class="checkbox-group">
+            <label class="checkbox-option">
+              <input type="checkbox" name="talleres" value="marketing" />
+              <span>Marketing Digital</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="talleres" value="desarrollo" />
+              <span>Desarrollo Web</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="talleres" value="diseño" />
+              <span>Diseño UX/UI</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="talleres" value="emprendimiento" />
+              <span>Emprendimiento e Innovación</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="talleres" value="datos" />
+              <span>Ciencia de Datos</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="identificacion"
+            >Identificación oficial (PDF, JPG o PNG)
+            <span class="required">*</span></label
+          >
+          <input
+            type="file"
+            id="identificacion"
+            name="identificacion"
+            accept=".pdf,.jpg,.jpeg,.png"
+          />
+          <span class="error-message" id="archivoError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="comentarios">Comentarios adicionales</label>
+          <textarea
+            id="comentarios"
+            name="comentarios"
+            placeholder="Comparta cualquier información adicional, necesidades especiales o preguntas..."
+          ></textarea>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="validarFormulario()">
+          Enviar Registro
+        </button>
+      </div>
+    </div>
+
+    <script src="resources\js\script.js"></script>
+  </body>
+</html>
